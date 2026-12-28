@@ -1,8 +1,9 @@
-import {notes,research} from './data.js'
+import {notes} from './data.js'
 import {icon,$,$$,motion} from './ui.js'
 
 export function createDisk(){
- return {entries:notes.entries.map(f=>({...f})), folder:0, dark:typeof document!=='undefined'&&document.documentElement.dataset.theme==='dark', view:'list', sort:'name', reverse:false, current:notes.entries.find(f=>f.text)?.id, recent:null, serial:Math.max(0,...notes.entries.map(f=>f.id))}
+ const entries=notes.entries()
+ return {entries,folder:0,dark:typeof document!=='undefined'&&document.documentElement.dataset.theme==='dark',view:'list',sort:'name',reverse:false,current:entries.find(f=>f.text)?.id,recent:null,serial:Math.max(0,...entries.map(f=>f.id))}
 }
 
 const safe=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -39,7 +40,7 @@ function rows(d){
     const actions=tool('rename:'+f.id,'Rename','edit')+tool('remove:'+f.id,f.folder?'Delete folder':'Move to trash','trash')
     return `<div class="disk-row${d.recent===f.id?' recent':''}${f.folder?' directory':''}">
       ${button('open:'+f.id,safe(f.name),'',name,'class="disk-item"')}
-      <small><em>Created</em>${f.date||''}</small><small><em>Updated</em>${f.modified||f.date||''}</small>
+      <small>${f.date?'<em>Created</em>'+f.date:''}</small><small>${f.modified||f.date?'<em>Updated</em>'+(f.modified||f.date):''}</small>
       <div class="disk-tools">${actions}</div></div>`
  }).join('')||`<p class="disk-empty">${button('upload','Upload','',mark('upload')+'Upload files')}</p>`}
  </div>`
@@ -47,9 +48,9 @@ function rows(d){
 function reading(d){
  const file=find(d,d.current)
  if(!file||file.trash)return `<p class="disk-empty">Select a file in Disk.</p>`
- const body=file.poster?`<button class="disk-paper" data-view="poster" aria-label="放大海报"><img src="${research.poster}" alt="FreeCOD 论文海报"></button>`:
+ const body=file.image?`<button class="disk-paper" data-view="${file.view}" aria-label="放大图片"><img src="${file.image}" alt="${safe(file.name)}"></button>`:
  file.local?`<p>${size(file.size)} · 本地文件</p>`:
- `<p>${file.abstract?research.summary:file.text}</p>`
+ file.text.map(line=>`<p>${safe(line)}</p>`).join('')
  return `<div class="disk-reading"><h4>${safe(file.name)}</h4>${body}</div>`
 }
 function directory(d,parent){
@@ -134,7 +135,7 @@ export function screen(mobile=false,d=createDisk(),still=false){
  return `<div lang="en" class="screen ${mobile?'mini':'wide'}${d.dark?' night':''}" ${still?'inert aria-hidden="true"':''}>
  <div class="disk-shell">
  <div class="disk-top">
- <span class="disk-brand"><i>N</i><b>Notes Space</b></span>
+   <span class="disk-brand"><i>${notes.brand[0]}</i><b>${notes.brand}</b></span>
  <div class="disk-tabs">${button('list','Disk','','Disk','aria-pressed="'+!read+'"')}${button('read','Read','','Read','aria-pressed="'+read+'"')}</div>
  <div class="disk-user">${themeControl(d.dark)}<div><i>${notes.account[0].toUpperCase()}</i><span>${notes.account}</span></div></div></div>
  <div class="disk-body">${pathBar(d)}${read?reading(d):rows(d)}</div>

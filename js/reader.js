@@ -26,8 +26,8 @@ function comparison(s){
  <span class="tag">原图</span></div>`
 }
 const illustration=(src,alt)=>`<img class="illustration" loading="lazy" src="${src}" alt="${alt}">`
-const method=()=>illustration(r.method,'FreeCOD 结构图，冻结的 DINOv2 提取特征，经 FRMG、FMFM 和后处理得到预测掩码')
-const session=()=>illustration(r.conferencePhoto,'FreeCOD 在 ACCV 2026 的现场海报展示')
+const method=()=>illustration(r.method,r.project.title+' 结构图，冻结的 DINOv2 提取特征，经 FRMG、FMFM 和后处理得到预测掩码')
+const session=()=>illustration(r.conferencePhoto,r.project.title+' 现场海报展示 · '+r.conference)
 function metrics(s){
  const [name,count,rows]=r.datasets[s.dataset]
  const headers=r.metrics.map(([symbol,sub,sup,meaning,arrow])=>`<th scope="col" title="${meaning}"><i>${symbol}</i>${sub?`<sub>${sub}</sub>`:''}${sup?`<sup>${sup}</sup>`:''} ${arrow}</th>`).join('')
@@ -82,7 +82,7 @@ function research(s){
  <p class="micro">↑ 越高越好，↓ 越低越好。每列以<strong>粗体</strong>标出第一名，以<span class="rank-2">下划线</span>标出第二名，数值相同则并列。</p>
  <p class="micro metric-key">${r.metrics.map(([symbol,,,meaning])=>`<span><i>${symbol}</i> · ${meaning}</span>`).join('')}</p>
  ${efficiency()}`)}
- ${section('poster','现场海报',`<a class="text-action" href="${r.posterPdf}" download="FreeCOD-ACCV-2026.pdf">${icon('file')}下载海报 PDF</a>`,`
+ ${section('poster','现场海报',`<a class="text-action" href="${r.posterPdf.src}" download="${r.posterPdf.name}">${icon('file')}下载海报 PDF</a>`,`
  <button class="poster-button" data-view="session" aria-label="放大现场照片">${session()}</button>
  <div class="figline"><span>${r.conference}<small>${r.dates}</small></span>${open('poster','阅读海报')}</div>`)}
  ${next(1)}</article>`
@@ -96,7 +96,7 @@ function engineering(s){
  <div class="lead engineering">${intro(1,work[1].title,work[1].text,
  `<p class="question">${notes.question}</p><p class="contrib">${notes.summary}</p><p class="tech">${notes.tech}</p>`,
  `<a class="action" href="#notes/experience">${icon('play')} ${work[1].action}</a><a class="text-action" href="#notes/architecture">${icon('layers')}查看架构</a>`)}
- <figure class="product"><div class="device-slot" role="img" aria-label="Notes 网站的桌面与移动布局"></div><figcaption class="micro">桌面端与移动端</figcaption></figure></div>
+ <figure class="product"><div class="device-slot" role="img" aria-label="${notes.project.title} 网站的桌面与移动布局"></div><figcaption class="micro">桌面端与移动端</figcaption></figure></div>
  ${jumps('notes',[['experience','网盘体验'],['architecture','系统架构'],['source','项目源码']])}
  <section class="lab-notes" id="experience">
  <div class="experience-header"><h2>网盘体验</h2><div class="notes-tools">${bar(['桌面端','移动端'],s.noteTab,'client','网页布局')}${open('client','放大界面')}</div></div>
@@ -177,7 +177,7 @@ function resume(){
  const repos=notes.sources.map(([side,,,url])=>external(url,side)).join('')
  return `<article class="cv">
  <header><div><h1>${p.name}<span lang="en">${p.englishName}</span></h1>
- <a class="text-action cv-download" href="assets/resume.pdf" download="个人简历.pdf">${icon('download')}下载 PDF</a></div>
+ <a class="text-action cv-download" href="${p.resume}" download="个人简历.pdf">${icon('download')}下载 PDF</a></div>
  <address class="contacts">${contactLinks(p)}</address></header>
  <h2>教育背景</h2>
  <div class="edu"><strong>${p.university}</strong><span>${p.major} · ${p.degree}</span><time>${p.years}</time></div>
@@ -188,7 +188,7 @@ function resume(){
  <p lang="en">${r.authors.join(', ')}</p>
  <p>${r.summary}</p>
  <h2>项目经历</h2>
- <div class="cv-title"><h3>Notes 个人网盘</h3><div class="cv-sources">${repos}</div></div>
+ <div class="cv-title"><h3>${notes.project.title} ${notes.project.text}</h3><div class="cv-sources">${repos}</div></div>
  <p class="cv-tech">${notes.tech}</p>
  <p>${notes.summary}${notes.transfer}</p>
  <h2>教材校订<small>${book.project.meta}</small></h2>
@@ -203,7 +203,7 @@ export function preview(type,s){
    return `<div class="sample-preview">${sample(a,s.mode)}<p>${a.name} · ${labels[modes.indexOf(s.mode)]}</p>
    ${s.mode==='original'?'':sample(a,s.mode,labels[modes.indexOf(s.mode)]+'掩码')}</div>`
  }
- if(type==='poster')return illustration(r.poster,'FreeCOD · ACCV 2026 论文海报')
+ if(type==='poster')return illustration(r.poster,r.project.title+' 论文海报 · '+r.conference)
  if(type==='session')return session()
  if(type==='method')return method()
  if(type==='client')return `<div class="drive-preview ${s.noteTab?'compact':''}">${client(s,true)}</div>`

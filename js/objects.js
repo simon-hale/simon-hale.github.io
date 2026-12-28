@@ -1,10 +1,10 @@
-import {assets,book} from './data.js'
+import {notes,book} from './data.js'
 import {screen} from './drive.js'
 
 export function hardware(){
  return `<div class="hardware">
    <div class="notebook projective"><div class="deck"></div>
-     <img src="${assets.devices}" alt="银色笔记本和手机上的 Notes 网页布局">
+     <img src="${notes.devices}" alt="银色笔记本和手机上的 ${notes.project.title} 网页布局">
      <div class="display desktop" data-quad="110,185,989,209,989,785,110,841"><div>${screen(false,undefined,true)}</div></div>
    </div>
    <div class="handset"><div class="display handheld">${screen(true,undefined,true)}</div></div>

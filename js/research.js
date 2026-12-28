@@ -75,7 +75,7 @@ export const paper = {
   ],
   method:'assets/freecod/method.svg',
   poster:'assets/freecod/poster.png',
-  posterPdf:'assets/freecod/poster.pdf',
+  posterPdf:{src:'assets/freecod/poster.pdf',name:'FreeCOD-ACCV-2026.pdf',size:1616845},
   conferencePhoto:'assets/freecod/session.jpg',
   conference:'ACCV 2026 · 日本大阪',
   dates:'2026 年 12 月 14 日至 18 日'

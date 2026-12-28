@@ -33,8 +33,8 @@
  [data-theme="dark"] .intro h1{color:#f7faff}
  [data-theme="dark"] .intro p,[data-theme="dark"] .caption{color:#d6e3f8}
  [data-theme="dark"] .figures i{background:var(--rule)}
- [data-theme="dark"] .prism :is(canvas,.plate,.printed){filter:brightness(.86) saturate(1.15)}
- [data-theme="dark"] .prism .caustics{filter:blur(4px) opacity(.17);mix-blend-mode:screen;mask-image:radial-gradient(ellipse 50% 14% at 50% 83%,black,transparent)}
+ [data-theme="dark"] .prism{filter:brightness(.86) saturate(1.15)}
+ [data-theme="dark"] .caustics{filter:blur(5px) opacity(.2)}
  [data-theme="dark"] .glass{background:linear-gradient(130deg,#536e9c66,#263e6744 46%,#30497266);box-shadow:inset 0 1px 2px #d8e8ff40,inset 0 -1px 2px #d8e8ff1f,0 0 0 1px #88a9da54,0 6px 14px #0002}
  [data-theme="dark"] .glass:before{opacity:.22}
  [data-theme="dark"] .glass:after{opacity:.18}

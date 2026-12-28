@@ -14,8 +14,4 @@ export const privacy = [
   '本站未接入访客统计或广告服务。托管平台可能记录访问日志。外部链接适用目标网站的隐私政策。'
 ]
 export const record = studies
-export const assets = {
-  glass:'assets/prism.webp', devices:'assets/hardware.webp',
-  bookCover:book.cover, pages:book.pages
-}
 export const work = [research.project,notes.project,book.project]

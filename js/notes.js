@@ -1,4 +1,6 @@
 import {profile} from './profile.js'
+import {paper} from './research.js'
+import {textbook} from './book.js'
 
 export const drive = {
   project:{
@@ -13,7 +15,9 @@ export const drive = {
     '传输中断后，本次上传只重传未完成的分片。进度在文件登记完成后从 99% 更新到 100%。'
   ],
   account:profile.notesAccount,
-  upload:{name:'FreeCOD 海报.pdf',size:1616845,poster:true},
+  brand:'Notes Space',
+  devices:'assets/hardware.webp',
+  upload:{name:paper.posterPdf.name,size:paper.posterPdf.size,image:paper.poster,view:'poster'},
   transfer:'文件按 5 MiB 分片直传阿里云 OSS，最多并发传输 3 个分片。',
   steps:[
     ['申请凭证','浏览器选定目标目录，向后端申请临时凭证。'],
@@ -25,19 +29,18 @@ export const drive = {
     ['网站前端','Vue 3 · Vuex · Element Plus','桌面端分列显示文件名和时间，移动端改为上下排列。阅读页按文件类型加载预览组件。',profile.github+'/NotesFrontend'],
     ['后端服务','Java 21 · Spring Boot · MySQL','管理用户会话、目录和文件记录。同名文件上传后更新版本号，后台任务清理旧文件。',profile.github+'/NotesBackend']
   ],
-  entries:[
-    {id:1,parent:0,name:'项目文档',folder:true},
-    {id:2,parent:0,name:'论文资料',folder:true},
-    {id:8,parent:0,name:'课程笔记',folder:true},
-    {id:9,parent:8,name:'计算机基础',folder:true},
-    {id:10,parent:9,name:'操作系统',folder:true},
-    {id:11,parent:10,name:'虚拟内存笔记.md',date:'2026-12-11 15:40',text:'虚拟地址由页号和页内偏移组成。地址转换时，页表提供页号到物理页框的映射，页内偏移保持不变。'},
-    {id:12,parent:10,name:'文件管理笔记.md',date:'2026-12-10 09:20',text:'目录组织文件名与文件信息的对应关系。按路径查找文件时，从起始目录出发，依次查找每一级目录项。'},
-    {id:13,parent:0,name:'周计划草稿.md',date:'2026-12-09 11:05',trash:true,original:'/',deleted:'2026-12-10 14:30:00',text:'整理课程笔记，归档本周阅读的论文，更新项目文档。'},
-    {id:3,parent:1,name:'网盘使用指南.md',date:'2026-12-18 14:08',text:'目录支持按文件名、创建时间或修改时间排序。搜索范围包括当前网盘和回收站。'},
-    {id:4,parent:1,name:'文件上传流程.md',date:'2026-12-15 10:30',text:'上传开始时会固定目标目录。浏览器取得临时凭证后直传 OSS，后端完成文件登记后再刷新目录。'},
-    {id:5,parent:1,name:'阅读格式.md',date:'2026-12-12 09:42',text:'Notes 支持 PDF、Markdown、Word、Excel 和 PowerPoint 文档预览。'},
-    {id:6,parent:2,name:'FreeCOD 摘要.md',date:'2026-12-14 09:35',abstract:true},
-    {id:7,parent:2,name:'ACCV 2026.md',date:'2026-12-14 10:20',text:'ACCV 2026 于 12 月 14 日至 18 日在日本大阪举行。'}
-  ]
+  entries(){
+    return [
+      {id:1,parent:0,name:this.project.title,folder:true},
+      {id:2,parent:0,name:paper.project.title,folder:true},
+      {id:3,parent:0,name:textbook.title,folder:true},
+      {id:4,parent:1,name:this.project.title+' 系统架构.md',text:this.architecture},
+      {id:5,parent:1,name:'文件上传流程.md',text:this.steps.map(([title,desc])=>title+' · '+desc)},
+      {id:6,parent:2,name:paper.project.title+' 摘要.md',text:paper.abstract},
+      {id:7,parent:2,name:paper.project.title+' 方法.svg',image:paper.method,view:'method'},
+      {id:8,parent:2,name:paper.conference+' 现场.jpg',image:paper.conferencePhoto,view:'session'},
+      {id:9,parent:3,name:textbook.title+' 封面.jpg',image:textbook.cover,view:'page0'},
+      ...textbook.pages.map((image,i)=>({id:10+i,parent:3,name:textbook.title+' 前言 '+(i+1)+'.png',image,view:'page'+(i+1)}))
+    ]
+  }
 }

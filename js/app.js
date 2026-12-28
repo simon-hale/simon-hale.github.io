@@ -8,7 +8,10 @@ import {theatre} from './stage.js'
 import {animate,clamp} from './motion.js'
 
 const root=$('#root'),dialog=$('#viewer')
-$('meta[name="author"]').content=`${p.name} / ${p.englishName}`
+const author=document.createElement('meta')
+author.name='author'
+author.content=`${p.name} / ${p.englishName}`
+document.head.append(author)
 const description=$('meta[name="description"]')
 description.content=`${p.name}，${p.university}${p.major}专业。${description.content}`
 for(const meta of $$('meta[property="og:title"],meta[property="og:description"]')){
