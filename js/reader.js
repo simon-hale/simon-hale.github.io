@@ -54,6 +54,8 @@ function efficiency(){
  <tbody>${r.efficiency.rows.map(([label,venue,training,...values])=>
    resultRow(label,venue,training,values.map(v=>`<td>${v.toFixed(3)}</td>`).join(''))).join('')}</tbody></table>`
 }
+const authors=r.authors.map(({name,corresponding})=>
+ `<span>${name}${corresponding?'<sup lang="zh-CN" title="通讯作者" aria-label="通讯作者">*</sup>':''}</span>`)
 function research(s){
  const current=r.samples[s.animal]
  const backboneNote=text=>`<p class="micro backbone-note">${text}</p>`
@@ -71,7 +73,7 @@ function research(s){
  </div>
  ${jumps('research',[['abstract','论文概览'],['method','方法与结构'],['results','定量结果'],['poster','现场海报']])}
  ${section('abstract','论文概览',`<a class="text-action" href="${r.url}" rel="noopener noreferrer" target="_blank">${icon('file')}CVF Open Access</a>`,`<h3 class="paper-title" lang="en">${r.title}</h3>
- <div class="authors-line" lang="en">${r.authors.map(({name,corresponding})=>`<span>${name}${corresponding?'<sup lang="zh-CN" title="通讯作者" aria-label="通讯作者">*</sup>':''}</span>`).join('')}</div>
+ <div class="authors-line" lang="en">${authors.join('')}</div>
  <p class="affiliation">${r.affiliation}</p>
  ${r.abstract.map(text=>`<p>${text}</p>`).join('')}`)}
  ${section('method','方法与结构',open('method','放大结构图'),`<button class="method-image" data-view="method" aria-label="查看完整结构图">${method()}</button>
@@ -175,6 +177,7 @@ function academic(){
 }
 function resume(){
  const external=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title}${icon('external')}</a>`
+ const highlights=items=>`<ul class="cv-project">${items.map(text=>`<li><p>${text}</p></li>`).join('')}</ul>`
  const repos=notes.sources.map(([side,,url])=>external(url,side)).join('')
  return `<article class="cv">
  <header><div><h1>${p.name}<span lang="en">${p.englishName}</span></h1>
@@ -186,15 +189,15 @@ function resume(){
  ${courses()}
  <h2>学术论文<small>${r.project.meta}</small></h2>
  <h3 lang="en">${external(r.url,r.title)}</h3>
- <p lang="en">${r.authors.map(author=>author.name).join(', ')}</p>
- <p>${r.summary}</p>
+ <p class="authors-line" lang="en">${authors.join(', ')}</p>
+ ${highlights(r.resumeHighlights)}
  <h2>项目经历</h2>
  <div class="cv-title"><h3>${notes.project.title} ${notes.project.text}</h3><div class="cv-sources">${repos}</div></div>
  <p class="cv-tech">${notes.tech}</p>
- <p>${notes.summary}</p>
+ ${highlights(notes.resumeHighlights)}
  <h2>教材校订<small>${book.project.meta}</small></h2>
  <h3>${external(book.url,'《'+book.project.text+'》')}</h3>
- <p>${book.contribution}主编为${book.editors.join('、')}。</p>
+ <p>${book.resumeContribution}</p>
  <h2>荣誉奖项</h2>${awards()}</article>`
 }
 export const render=(page,s)=>({research,notes:engineering,book:publication,academic,resume})[page](s)

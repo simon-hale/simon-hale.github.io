@@ -39,6 +39,8 @@
 .cv h3 a:hover{color:var(--blue)}
 .cv p{line-height:1.72;color:#39455a;margin-top:.35em;text-wrap:pretty}
 .cv p[lang=en],.cv .cv-tech{font-size:.93em;line-height:1.5;color:var(--muted)}
+.cv-project{padding-left:1.15em}
+.cv-project li::marker{color:var(--muted);font-size:.8em}
 .edu{gap:1.5em}
 .edu time{margin-left:auto;color:var(--muted)}
 .cv-metrics{gap:1.5em;flex-wrap:wrap}

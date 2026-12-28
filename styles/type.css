@@ -139,7 +139,7 @@ dialog[open]:not(.closing)::backdrop{background:#172b4657;backdrop-filter:blur(1
  .section-body .affiliation{font-size:.88rem;margin-bottom:1.5em}
  .method-steps{grid-template-columns:1fr;margin-top:30px}
  .method-steps h3{font-size:1.24rem}
- .method-steps p,.section-body>p,details p{line-height:1.84}
+ .method-steps p,.section-body>p{line-height:1.84}
  .tabs{gap:20px}.tabs button{font-size:.94rem}
  #results .tabs{gap:0;justify-content:space-between;margin:14px 0 22px}
  #results .tabs button{font-size:clamp(.735rem,3.14vw,.91rem);white-space:nowrap}

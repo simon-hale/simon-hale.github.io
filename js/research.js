@@ -13,7 +13,12 @@ export const paper = {
   affiliation:'上海应用技术大学智能技术学部',
   url:'https://openaccess.thecvf.com/content/ACCV2026/html/Sun_FreeCOD_Finding_Camouflaged_Objects_without_Task-Specific_Learning_ACCV_2026_paper.html',
   question:'无需专门训练，能分割出伪装目标吗？',
-  summary:'FreeCOD 使用冻结的 DINOv2 编码器，融合前景响应、自注意力线索和高分辨率图像块特征，无需人工标注、伪标签或外部知识。',
+  summary:'FreeCOD 使用冻结的 DINOv2 编码器，融合前景响应、自注意力线索和高分辨率图像块特征，无需人工标注、伪标签或外部知识，即可生成具有竞争力的伪装物体分割预测掩码。',
+  resumeHighlights:[
+    '提出免训练伪装目标分割方法 FreeCOD，使用冻结的 DINOv2-Base 编码器，无需人工标注或伪标签。',
+    '融合前景响应与自注意力生成软掩码，再利用高分辨率图像块的 Top-K 近邻投票补全目标区域。',
+    '采用相同骨干网络时，四个基准上的加权 F 值比 EASE 高 0.012 至 0.043，推理速度约为其 8.85 倍。'
+  ],
   abstract:[
     '伪装目标检测（COD）旨在从与目标高度相似的场景中分割出视觉上隐蔽的目标。借助深度神经网络，现有方法已取得显著进展，但大多依赖密集的像素级标注或针对特定任务的训练，限制了方法的可扩展性和实际应用。',
     '本文研究了一种具有挑战性且实用的免训练伪装目标检测方法 FreeCOD。该方法直接使用冻结的 DINOv2 编码器进行推理，无需人工标注、伪标签或外部知识，也不更新参数。',
@@ -31,7 +36,7 @@ export const paper = {
   rows:[
     ['RISE','ICCV 2025','无监督'],
     ['EASE','CVPR 2025','无监督 免训练'],
-    ['FreeCOD','ACCV 2026','无监督']
+    ['FreeCOD','ACCV 2026','无监督 免训练']
   ],
   metrics:[
     ['S','m','','结构度量','↑'],

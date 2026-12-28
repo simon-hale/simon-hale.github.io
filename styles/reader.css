@@ -22,16 +22,17 @@ body.book{background:linear-gradient(180deg,#fff,#edf5f8 74%,#fafbfc) no-repeat 
 .action:hover{background:#0930d2}
 .jumps{min-height:74px;border-block:1px solid #acbdd17a;gap:clamp(24px,4vw,68px)}
 .jumps a{font-size:1rem;font-weight:650;padding:15px 0}
-.jumps a:hover,.next-project:hover,.page-footer a:hover,.text-action:hover,summary:hover{color:var(--blue)}
+.jumps a:hover,.next-project:hover,.page-footer a:hover,.text-action:hover{color:var(--blue)}
 .chapter{display:grid;grid-template-columns:26fr 68fr;gap:6%;padding:clamp(55px,7.4vw,108px) 0;border-bottom:1px solid var(--rule)}
 .section-label{display:flex;flex-direction:column;align-items:start;gap:16px}
 .section-label h2,.experience-header h2{font-size:clamp(1.7rem,2.72vw,3rem);line-height:1.25;letter-spacing:-.046em}
 .section-body{min-width:0}
 .section-body h3{font-size:clamp(1.32rem,1.9vw,2rem);line-height:1.45;letter-spacing:-.035em}
 .section-body .paper-title{font-size:clamp(1.6rem,2.45vw,2.6rem);line-height:1.25;letter-spacing:-.04em}
-.section-body>p,.method-steps p,details p,.description{font-size:clamp(1rem,1.23vw,1.25rem);line-height:1.92;color:#3c4960}
+.section-body>p,.method-steps p{font-size:clamp(1rem,1.23vw,1.25rem);line-height:1.92;color:#3c4960}
 .section-body p+p,.section-body h3+p,.method-steps p{margin-top:1.25em}
 .section-body .authors-line{display:flex;flex-wrap:wrap;gap:.32em 1.5em;font-weight:600;margin:1.25em 0 .5em;color:var(--blue);font-size:1.05rem}
+.authors-line span{white-space:nowrap}
 .authors-line sup{margin-left:.1em;vertical-align:.28em;font-size:.85em;line-height:0}
 .section-body .affiliation{color:var(--muted);font-size:.94rem;margin-bottom:2em}
 .micro,.section-body .micro{font-size:.875rem;color:var(--muted);font-weight:400;line-height:1.7}

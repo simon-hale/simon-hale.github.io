@@ -41,7 +41,7 @@
  [data-theme="dark"] .glass:is(:hover,:focus-visible):after{opacity:.6}
  [data-theme="dark"] :focus-visible{outline-color:var(--blue)}
  [data-theme="dark"] :is(.contacts a,.colophon button,.figures,.caption):hover{color:var(--blue)}
- [data-theme="dark"] :is(.heading p,.heading .tech,.section-body>p,.method-steps p,details p,.description,.info-content p,.cv p){color:var(--copy)}
+ [data-theme="dark"] :is(.heading p,.heading .tech,.section-body>p,.method-steps p,.info-content p,.cv p){color:var(--copy)}
  [data-theme="dark"] .jumps{border-color:var(--rule)}
  [data-theme="dark"] .text-action{color:var(--blue)}
  [data-theme="dark"] .text-action:hover{color:#c5d9ff}

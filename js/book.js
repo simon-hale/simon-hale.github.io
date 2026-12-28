@@ -2,6 +2,8 @@ const title='操作系统教程'
 const edition='第3版·微课视频版'
 const publisher='清华大学出版社'
 const year='2025'
+const chapter8='虚拟存储管理技术'
+const chapter10='文件管理'
 
 export const textbook = {
   project:{
@@ -10,7 +12,8 @@ export const textbook = {
   },
   title, edition, publisher, year,
   editors:['张成姝','姜丽'],
-  contribution:'参与校订「虚拟内存管理」与「文件」两章。',
+  contribution:`参与校订「${chapter8}」与「${chapter10}」两章。`,
+  resumeContribution:`参与第 8 章「${chapter8}」和第 10 章「${chapter10}」的校订，获教材前言具名致谢。`,
   url:'https://www.tup.tsinghua.edu.cn/booksCenter/book_09941701.html',
   cover:'assets/book/cover.jpg',
   pages:['assets/book/preface-1.png','assets/book/preface-2.png'],

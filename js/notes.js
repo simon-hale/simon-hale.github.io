@@ -8,6 +8,11 @@ export const drive = {
     meta:'Vue 3 · Spring Boot', action:'查看演示'
   },
   summary:'支持简单网盘功能的在线阅读器。',
+  resumeHighlights:[
+    '基于 Vue 3 实现多格式文档在线阅读与文件检索，支持将已删除文件恢复到原目录。',
+    '通过 Spring Boot 下发单文件 STS 临时凭证，浏览器将文件分片直传 OSS，无需后端中转。',
+    '在 MySQL 事务中按上传标识去重，同步更新文件元数据和上传状态，避免重试时重复登记。'
+  ],
   tech:'Vue 3 · Spring Boot · MySQL · 阿里云 OSS',
   architecture:[
     '浏览器用临时凭证直传阿里云 OSS。Spring Boot 校验目录、发布文件，MySQL 保存目录关系和文件版本。'
