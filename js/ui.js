@@ -43,4 +43,5 @@ export const $$=(s,root=document)=>[...root.querySelectorAll(s)]
 
 const forceReduced=typeof location!=='undefined' && new URLSearchParams(location.search).get('motion')==='reduce'
 export const motion=typeof matchMedia==='function'?matchMedia(forceReduced?'all':'(prefers-reduced-motion: reduce)'):{matches:true}
+export const touch=typeof matchMedia==='function'?matchMedia('(pointer: coarse)'):{matches:false}
 if(forceReduced)document.documentElement.classList.add('reduced')

@@ -1,5 +1,5 @@
 import {work,profile as p} from './data.js'
-import {$,$$,icon,no,motion,contactLinks} from './ui.js'
+import {$,$$,icon,no,motion,touch,contactLinks} from './ui.js'
 import {horizontal,indexOf,release,clamp,animate} from './motion.js'
 
 export function home(index){
@@ -33,8 +33,8 @@ export function wireHome(state,stage){
    links.forEach((el,n)=>el.classList.toggle('current',n===i))
    area.href=caption.href='#'+work[i].id
    area.setAttribute('aria-label','打开 '+work[i].title)
-   if(changed){
-     caption.textContent=work[i].meta
+   if(changed)caption.textContent=work[i].meta
+   if(changed&&!touch.matches){
      caption.getAnimations().forEach(a=>a.cancel())
      animate(caption,[{transform:`translateY(${(delta||1)*5}px)`,opacity:.67},{transform:'none',opacity:1}],230)
    }

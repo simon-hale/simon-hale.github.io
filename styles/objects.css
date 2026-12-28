@@ -16,6 +16,9 @@
 .notebook:after{inset:14.9% 21.2% 32.9% 8.8%;clip-path:polygon(0 0,100% 3.5%,100% 91%,0 100%);opacity:.68}
 .hardware:before{position:absolute;content:"";inset:72% 7% 13% 17%;background:#4563966b;filter:blur(3cqw);border-radius:50%;transform:rotate(-5deg)}
 .volume{width:100%;aspect-ratio:1;display:grid;place-items:center;perspective:1500px;container-type:inline-size;position:relative}
+.carousel .volume{perspective:750px}
+.carousel :is(.leaf,.leaf-bed,.endpaper){display:none}
+.carousel .notebook{filter:none}
 .volume:before{content:"";position:absolute;inset:24% 20% 10% 23%;background:#344e8170;filter:blur(3.3cqw);transform:var(--cast);opacity:var(--shade-strength);border-radius:12%}
 .binding{position:relative;width:53%;aspect-ratio:1500/2108;transform-style:preserve-3d}
 .binding>*{position:absolute;inset:0}

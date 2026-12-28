@@ -1,5 +1,5 @@
 import {assets} from './data.js'
-import {$,$$,motion} from './ui.js'
+import {$,$$,motion,touch} from './ui.js'
 import {spring,wrap,clamp,smooth,indexOf} from './motion.js'
 import {prism} from './prism.js'
 import {hardware,volume,project} from './objects.js'
@@ -26,7 +26,26 @@ export function theatre(state){
  const drawBook=binding($('.volume',viewport))
  let slot=null,page='',frame=0,last=0,phase=0,resolution=1024,paused=false
  let visible=true,waiting=false,stalled=0
- const glass=prism($('.prism',viewport),wake)
+ const prepared=new Set()
+ const glass=prism($('.prism',viewport),()=>{prepared.delete(0);wake()})
+ const touchHome=()=>page==='home'&&touch.matches
+ function prepareSlide(i){
+   if(prepared.has(i))return
+   const pose={x:0,y:0,lift:0,offset:0,speed:0,focus:0}
+   if(i===0){
+     if(!glass.draw({...pose,animal:state.animal,phase,resolution}))return
+     cast.style.opacity='1'
+     cast.style.transform='none'
+   }else if(i===1){
+     for(const device of [notebook,phone]){
+       device.style.transform='none'
+       device.style.removeProperty('--reflection')
+     }
+   }else{
+     drawBook({...pose,turning:0,corner:0})
+   }
+   prepared.add(i)
+ }
  function wake(){
    if(!frame&&!document.hidden&&slot&&visible&&!paused)frame=requestAnimationFrame(tick)
  }
@@ -34,7 +53,8 @@ export function theatre(state){
    frame=0
    const elapsed=last&&now>last?now-last:16.67
    const dt=clamp(elapsed/1000,.001,1)
-   if(elapsed>39&&last)stalled=Math.min(12,stalled+(elapsed>120?3:1))
+   if(touch.matches)stalled=0
+   else if(elapsed>39&&last)stalled=Math.min(12,stalled+(elapsed>120?3:1))
    else if(last&&elapsed<24)stalled=Math.max(0,stalled-.25)
    let moving=false
    for(const p of springs)if(p.step(dt,motion.matches))moving=true
@@ -57,12 +77,20 @@ export function theatre(state){
    const z=clamp(focus.value)
    const width=size.value
    const arc=Math.sin(z*Math.PI)
-   carrier.style.transform=`translate3d(${left.value-width/2}px,${top.value-width/2-width*.018*arc}px,0) scale(${width/900})`
+   const carousel=touchHome()&&z===0&&turn.value===0
+   const modelScale=carousel ? .5 : 1
+   const origin=carousel?top.goal-size.goal/2:0
+   viewport.classList.toggle('carousel',carousel)
+   carrier.style.transform=`translate3d(${left.value-width/2}px,${top.value-width/2-width*.018*arc-origin}px,0) scale(${width/(900*modelScale)})`
 
    let ready=false
    for(let i=0;i<3;i++){
      const el=objects[i],d=wrap(i-spin.value),a=Math.abs(d)
-     if(a>=.965){el.hidden=true;continue}
+     if(a>=.965){
+       el.hidden=!carousel
+       if(carousel)el.style.opacity='0'
+       continue
+     }
      const travel=.53*a+.47*smooth(a)
      const shift=Math.sign(d)*.465*travel
      const scale=(1-travel*.96)*(1+arc*.028)
@@ -74,9 +102,10 @@ export function theatre(state){
      const dx=shift*100
      const dy=travel*1.5-Math.sin(travel*Math.PI)*4.7+speed*1.05*d
      el.hidden=false
-     el.style.transform=`translate3d(${dx}%,${dy}%,0) perspective(1700px) scale(${scale}) rotateY(${yaw}deg) rotateZ(${roll}deg)`
-     el.style.zIndex=String(10-Math.round(a*8))
+     el.style.transform=`translate3d(${dx}%,${dy}%,0) perspective(${1700*modelScale}px) scale(${scale}) rotateY(${yaw}deg) rotateZ(${roll}deg)`
+     el.style.zIndex=String(carousel?Math.round(1-a):10-Math.round(a*8))
      el.style.opacity=a<.706?'1':String(1-smooth(a,.706,.965))
+     if(carousel){prepareSlide(i);continue}
      if(i===0){
        const target=page==='research'
        const complete=target&&(!waiting||(detail>.998&&Math.abs(width-size.goal)<.5&&Math.abs(left.value-left.goal)<.5&&Math.abs(top.value-top.goal)<.5))
@@ -112,6 +141,11 @@ export function theatre(state){
    const w=page==='research'?Math.max(r.width,r.height/.91):r.width*(page==='book'?(compact ? .98 : .94):1)
    const values=[r.left+r.width/2+scrollX,r.top+r.height/2+scrollY,w]
    ;[left,top,size].forEach((s,i)=>{if(instant)s.set(values[i]);else s.goal=values[i]})
+   if(touchHome()){
+     viewport.style.setProperty('--stage-top',values[1]-w/2+'px')
+     viewport.style.setProperty('--stage-height',w+'px')
+     prepared.clear()
+   }
    if(page==='home'||page==='research')resolution=Math.round(clamp(w*Math.min(2,devicePixelRatio*1.32),600,1350))
    return r
  }
@@ -170,10 +204,11 @@ export function theatre(state){
  function visibility(){
    last=0
    if(document.hidden){cancelAnimationFrame(frame);frame=0}
-   else wake()
+   else{prepared.clear();wake()}
  }
  const prefs=()=>{neutral();wake()}
  document.addEventListener('visibilitychange',visibility)
+ touch.addEventListener('change',layout)
  motion.addEventListener('change',prefs)
  return {
    mount,aim,neutral,go,spin,turn,corner,wake,
@@ -185,6 +220,7 @@ export function theatre(state){
    dispose(){
      resize.disconnect();observer.disconnect();disposeProjection()
      window.removeEventListener('resize',layout)
+     touch.removeEventListener('change',layout)
      document.fonts?.removeEventListener('loadingdone',layout)
      cancelAnimationFrame(frame);glass.dispose();motion.removeEventListener('change',prefs)
      document.removeEventListener('visibilitychange',visibility);viewport.remove()
