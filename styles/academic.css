@@ -1,0 +1,113 @@
+.academic-lead,.stats,.courses li,.cv header,.edu,.cv-metrics,.cv-title,.cv-sources,.cv-sources a{display:flex;align-items:center}
+.academic-lead{justify-content:space-between;padding:clamp(60px,7vw,114px) 0;border-bottom:1px solid var(--rule)}
+.academic-lead h1{font-size:clamp(3.1rem,5.6vw,5.8rem);letter-spacing:-.06em}
+.academic-lead .heading p{margin-top:.75em}
+.stats{gap:clamp(40px,7vw,132px);padding-right:4%;font-variant-numeric:tabular-nums}
+.stats div{font-size:clamp(.95rem,1.13vw,1.25rem);color:var(--muted);white-space:nowrap}
+.stats strong{display:block;font-size:clamp(3.2rem,5.35vw,5.75rem);letter-spacing:-.06em;color:var(--blue);margin-top:.15em;line-height:1.2}
+.stats small{font-size:.39em;color:var(--muted);letter-spacing:-.02em;font-weight:400}
+.academic-reader .chapter{padding-block:clamp(46px,5.4vw,86px)}
+.academic-reader #awards{border-bottom:none}
+.course-list{display:grid;grid-template-columns:1fr 1fr;gap:1.6em 8%}
+.course-group:first-child{grid-row:span 2}
+.course-group h3,.academic-reader .course-group h3{font-size:1.05em;color:var(--blue);letter-spacing:0;border-bottom:1px solid var(--rule);padding-bottom:.6em}
+.courses,.awards{list-style:none;padding:0}
+.courses li{justify-content:space-between;gap:.6em;line-height:1.5;padding:.75em 0;border-bottom:1px solid var(--rule)}
+.courses li:last-child,.awards li:last-child{border:0}
+.courses b{font-size:1.12em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.academic-reader .section-body{font-size:clamp(1rem,1.14vw,1.21rem)}
+.awards li{display:grid;grid-template-columns:3.1em 1.4em minmax(0,1fr);gap:1.15em;align-items:baseline;border-bottom:1px solid var(--rule);padding:1.45em 0}
+.awards li:first-child{padding-top:.25em}
+.awards li:last-child{padding-bottom:0}
+.awards time{color:var(--muted);font-size:.97em;font-variant-numeric:tabular-nums}
+.awards .icon{color:var(--blue);position:relative;top:.25em}
+.awards strong{display:block;font-size:1.1em;line-height:1.55;font-weight:600;text-wrap:pretty}
+.awards em{display:inline-block;font-size:.9em;font-style:normal;margin-left:.9em;color:var(--blue)}
+.awards small{display:block;font-size:.9em;color:var(--muted);margin-top:.42em;line-height:1.7}
+
+.cv{margin:clamp(26px,4vw,70px) auto;background:white;width:min(946px,92%);padding:clamp(32px,5vw,74px);box-shadow:0 20px 65px #143d7c10,0 0 0 1px var(--rule)}
+.cv header,.cv-title{justify-content:space-between;gap:16px}
+.cv h1{font-size:2.3em;letter-spacing:-.04em;line-height:1.3}
+.cv h1 span{color:var(--blue);margin-left:.65em;font-size:.6em;letter-spacing:-.025em;white-space:nowrap}
+.cv-download{margin-top:.6em;font-size:.91em}
+.cv .contacts{gap:.2em}
+.cv .contacts a{font-size:.9em;line-height:1.55}
+.cv h2{font-size:1.17em;border-bottom:1px solid var(--rule);color:var(--blue);margin:1.8em 0 .88em;padding-bottom:.4em;line-height:1.35;display:flex;align-items:baseline;justify-content:space-between;gap:.32em 1em;flex-wrap:wrap}
+.cv h2 small{font-size:.75em;font-weight:400;color:var(--muted)}
+.cv h3{font-size:1.04em;line-height:1.5;text-wrap:pretty}
+.cv h3 .icon{display:inline;width:.95em;height:.95em;color:var(--blue);margin-left:.38em;vertical-align:-.12em}
+.cv h3 a:hover{color:var(--blue)}
+.cv p{line-height:1.72;color:#39455a;margin-top:.35em;text-wrap:pretty}
+.cv p[lang=en],.cv .cv-tech{font-size:.93em;line-height:1.5;color:var(--muted)}
+.edu{gap:1.5em}
+.edu time{margin-left:auto;color:var(--muted)}
+.cv-metrics{gap:1.5em;flex-wrap:wrap}
+.cv-sources{gap:1.45em}
+.cv-sources a{gap:.3em;font-size:.88em;color:var(--blue);font-weight:550;white-space:nowrap}
+.cv-sources .icon{width:1em;height:1em}
+.cv-sources a:hover{text-decoration:underline;text-underline-offset:.25em}
+.cv .course-list{display:grid;grid-template-columns:1fr;margin-top:.9em;gap:.38em;font-size:.93em}
+.cv .course-group{display:grid;grid-template-columns:6.3em 1fr}
+.cv .course-group h3{font-size:1em;color:var(--muted);border:none;padding:0;font-weight:500}
+.cv .courses{display:flex;gap:.26em 1.25em;flex-wrap:wrap}
+.cv .courses li{padding:0;border:none;gap:.45em;white-space:nowrap}
+.cv .courses b{font-size:1em}
+.cv .awards li{grid-template-columns:1fr auto;padding:.45em 0;border:none}
+.cv .awards div{grid-column:1;grid-row:1}
+.cv .awards time{grid-column:2;grid-row:1}
+.cv .awards strong{font-size:1em;font-weight:500}
+.cv .awards small{margin-top:.15em}
+.cv .awards .icon{display:none}
+@media screen and (max-width:960px){
+ .stats{padding:0;gap:6vw}
+ .academic-lead h1{font-size:5.7vw}
+ .academic-reader #awards .section-label{justify-content:flex-start}
+}
+@media screen and (max-width:760px){
+ .academic-lead{display:block;padding:36px 0}
+ .academic-lead h1{font-size:clamp(2.7rem,11vw,4.1rem)}
+ .stats{gap:14%;margin-top:26px}
+ .stats strong{font-size:2.75rem}.stats div{font-size:.9rem}
+ .academic-reader .chapter{padding-block:36px}
+ .awards li{grid-template-columns:1.4em 1fr;gap:.3em .72em;align-items:start;padding:1.24em 0}
+ .awards time{grid-row:2;grid-column:2;font-size:.87em}
+ .awards strong{font-size:1.02em;text-wrap:balance}.awards small{text-wrap:balance}
+ .awards em{margin-left:.48em}
+ .cv{margin:0;width:100%;padding:34px var(--gutter);box-shadow:none}
+ .cv header,.cv-title{display:block}
+ .cv h1{font-size:2rem}
+ .cv .contacts{margin-top:1em;gap:.42em}
+ .cv .contacts a{font-size:.86em}
+ .cv .edu{display:grid;gap:4px}.edu time{margin:0}
+ .cv-metrics{gap:.25em 1.15em;font-size:.92em}
+ .cv-sources{margin-top:.4em}
+ .cv .course-group{display:block}
+ .cv .course-group h3{font-weight:600;margin-bottom:.5em}
+ .cv .course-list{gap:1em}
+ .cv .courses{gap:.4em 1em}
+ .cv .awards li{grid-template-columns:1fr;gap:.15em}
+ .cv .awards time{grid-column:1;grid-row:2}
+}
+@media screen and (max-width:620px){
+ .course-list{grid-template-columns:1fr;gap:1.6em}
+ .courses li{padding:.61em 0}
+}
+@media screen and (max-width:370px){
+ .stats{gap:10%}.stats strong{font-size:2.24rem}
+ .academic-lead h1{font-size:2.44rem}
+}
+@page{size:A4;margin:15mm}
+@media print{
+ html{overflow:visible;color-scheme:light}
+ body.resume{background:white}
+ .resume .sitebar,.resume .page-footer,.cv-download,dialog,#space{display:none!important}
+ .cv{margin:0;width:100%;background:none;box-shadow:none;padding:0;font-size:10.5pt;print-color-adjust:exact}
+ .cv h2{margin:1.5em 0 .72em}
+ .cv header{align-items:center}
+ .cv .contacts{gap:.1em}
+ .cv h1{font-size:2.15em}
+ .cv p{line-height:1.6;margin-top:.3em}
+ .cv .course-list{font-size:.95em}
+ .cv .awards li{padding:.4em 0}
+ .cv .awards small{margin:0}
+}

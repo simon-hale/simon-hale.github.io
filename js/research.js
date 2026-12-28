@@ -1,0 +1,82 @@
+export const paper = {
+  project: {
+    id:'research', label:'科研', title:'FreeCOD', text:'免训练伪装目标检测',
+    short:'伪装目标检测', meta:'ACCV 2026 · Poster', action:'阅读论文'
+  },
+  title:'FreeCOD: Finding Camouflaged Objects without Task-Specific Learning',
+  authors:['Minghao Sun', 'Qing Zhang', 'Zeming Liu', 'Xiaowei Chen'],
+  affiliation:'上海应用技术大学智能技术学部',
+  url:'https://openaccess.thecvf.com/content/ACCV2026/html/Sun_FreeCOD_Finding_Camouflaged_Objects_without_Task-Specific_Learning_ACCV_2026_paper.html',
+  question:'无需专门训练，能分割出伪装目标吗？',
+  summary:'FreeCOD 使用冻结的 DINOv2 编码器，融合前景响应、自注意力线索和高分辨率图像块特征，无需人工标注、伪标签或外部知识。',
+  abstract:[
+    '伪装目标检测（COD）旨在从与目标高度相似的场景中分割出视觉上隐蔽的目标。借助深度神经网络，现有方法已取得显著进展，但大多依赖密集的像素级标注或针对特定任务的训练，限制了方法的可扩展性和实际应用。',
+    '本文研究了一种具有挑战性且实用的免训练伪装目标检测方法 FreeCOD。该方法直接使用冻结的 DINOv2 编码器进行推理，无需人工标注、伪标签或外部知识，也不更新参数。',
+    '为了使预训练表征适应伪装场景，我们提出了特征响应图生成器（FRMG）。它利用目标性和结构线索突出前景区域，再根据特征间的亲和度平滑响应。我们还设计了特征图融合模块（FMFM），将前景响应图、自注意力线索和高分辨率图像块特征结合起来，使分割结果更完整。',
+    '在四个伪装目标检测基准上的大量实验表明，FreeCOD 的表现优于其他免训练方法，与多种依赖标注的方法相比也具有竞争力。'
+  ],
+  steps:[
+    ['DINOv2','提取图像特征','将原始输入及其放大两倍的图像分别送入冻结的编码器，提取图像块特征。整个推理过程使用原始预训练权重。'],
+    ['FRMG','生成前景响应图','比较局部特征与全局表征的差异，并结合主成分分析和中心、边界两种空间先验提取结构线索。融合两种响应后，按图像块之间的亲和度进行平滑。'],
+    ['FMFM','融合特征图','根据前景与背景的响应差异及面积平衡，对前景响应图和自注意力图加权，生成软掩码。利用高分辨率特征，让最相似的 K 个种子图像块投票，估计前景概率。'],
+    ['POST','细化分割掩码','将前景概率图与软掩码按 0.75 和 0.25 的权重融合。二值化后，填补前景内部的孔洞并移除孤立的小区域，得到最终掩码。']
+  ],
+  condition:'三种方法均为无监督方法，输入尺寸均为 476 × 476。FreeCOD 直接使用预训练权重，未使用训练集。',
+  backboneNote:'表中 EASE、RISE 和 FreeCOD 均采用 DINOv2-Base。',
+  rows:[
+    ['EASE','CVPR 2025','免训练'],
+    ['RISE','ICCV 2025','需训练'],
+    ['FreeCOD','ACCV 2026','免训练']
+  ],
+  metrics:[
+    ['S','m','','结构度量','↑'],
+    ['E','ξ','','增强对齐度量','↑'],
+    ['F','β','ω','加权 F 度量','↑'],
+    ['M','','','平均绝对误差','↓']
+  ],
+  datasets:[
+    ['CAMO',250,[
+      [.735,.819,.671,.111],
+      [.714,.808,.575,.113],
+      [.756,.836,.688,.095]
+    ]],
+    ['COD10K',2026,[
+      [.751,.841,.627,.060],
+      [.757,.817,.585,.051],
+      [.765,.823,.639,.048]
+    ]],
+    ['NC4K',4121,[
+      [.780,.867,.707,.069],
+      [.802,.864,.694,.063],
+      [.798,.864,.731,.064]
+    ]],
+    ['CHAMELEON',76,[
+      [.797,.887,.716,.059],
+      [.813,.881,.692,.050],
+      [.829,.896,.759,.045]
+    ]]
+  ],
+  efficiency:{
+    condition:'所有实验均在单张 NVIDIA A4000（16 GB）显卡上进行。',
+    rows:[
+      ['SdalsNet','无监督',21.670,1065.964,8.857],
+      ['UCOS-DA','无监督',85.809,1610.495,3.825],
+      ['EASE','免训练',86.580,489.196,1.437],
+      ['FreeCOD','免训练',86.582,477.958,12.715]
+    ]
+  },
+  samples:[
+    {id:'3711', name:'草丛中的小动物', width:640, height:508,
+      original:'assets/freecod/rabbit.jpg', prediction:'assets/freecod/rabbit-prediction.jpg', truth:'assets/freecod/rabbit-truth.png'},
+    {id:'405', name:'海底的比目鱼', width:900, height:706, rotateLeft:true,
+      original:'assets/freecod/flatfish.jpg', prediction:'assets/freecod/flatfish-prediction.jpg', truth:'assets/freecod/flatfish-truth.png'},
+    {id:'535', name:'珊瑚礁中的海龙鱼', width:749, height:520,
+      original:'assets/freecod/pipefish.jpg', prediction:'assets/freecod/pipefish-prediction.jpg', truth:'assets/freecod/pipefish-truth.png'}
+  ],
+  method:'assets/freecod/method.svg',
+  poster:'assets/freecod/poster.png',
+  posterPdf:'assets/freecod/poster.pdf',
+  conferencePhoto:'assets/freecod/session.jpg',
+  conference:'ACCV 2026 · 日本大阪',
+  dates:'2026 年 12 月 14 日至 18 日'
+}

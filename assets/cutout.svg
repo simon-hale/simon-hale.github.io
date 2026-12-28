@@ -1,0 +1,8 @@
+<svg viewBox="0 0 1254 1254" xmlns="http://www.w3.org/2000/svg">
+ <defs><filter id="b" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="17"/></filter></defs>
+ <g filter="url(#b)" fill="white" stroke="white" stroke-width="66" stroke-linejoin="round">
+  <path d="M39 312 95 267 962 98 1017 125 1222 304 1225 364 1159 387 272 562 203 546 39 350Z"/>
+  <path d="M66 600 125 555 981 449 1022 465 1198 615 1198 674 1158 689 307 849 228 818 66 649Z"/>
+  <path d="M64 850 127 818 984 734 1182 898 1180 950 284 1105 218 1075 64 892Z"/>
+ </g>
+</svg>

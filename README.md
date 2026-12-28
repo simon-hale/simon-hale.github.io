@@ -1,0 +1,22 @@
+# 个人学术主页
+
+收录 FreeCOD 论文、Notes 个人网盘、《操作系统教程》校订工作、本科成绩与荣誉。
+
+## 发布与预览
+
+站点从根目录的 `index.html` 加载，无需构建。在 GitHub 仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，将发布源设为 `main` 分支的 `/(root)`。
+
+本地预览时，在项目根目录运行 `python -m http.server 8000 --bind 127.0.0.1`，然后访问 [本地主页](http://127.0.0.1:8000/)。
+
+## 内容维护
+
+| 文件 | 内容 |
+| --- | --- |
+| [profile.js](js/profile.js) | 中英文姓名、账号与联系方式 |
+| [academic.js](js/academic.js) | 教育背景、成绩与荣誉 |
+| [research.js](js/research.js) | FreeCOD 论文与实验结果 |
+| [notes.js](js/notes.js) | Notes 项目与网盘演示 |
+| [book.js](js/book.js) | 教材信息、前言与校订署名 |
+| [data.js](js/data.js) | 隐私声明与首页素材 |
+
+更新简历后，在 `#resume` 页面选择「打印简历」，按 A4 纵向保存为 `assets/resume.pdf`，关闭页眉和页脚。
