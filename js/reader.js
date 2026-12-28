@@ -94,7 +94,7 @@ function hint(s){
 function engineering(s){
  return `<article class="reader">
  <div class="lead engineering">${intro(1,work[1].title,work[1].text,
- `<p class="question">${notes.question}</p><p class="contrib">${notes.summary}</p><p class="tech">${notes.tech}</p>`,
+ `<p class="question">${notes.summary}</p><p class="tech">${notes.tech}</p>`,
  `<a class="action" href="#notes/experience">${icon('play')} ${work[1].action}</a><a class="text-action" href="#notes/architecture">${icon('layers')}查看架构</a>`)}
  <figure class="product"><div class="device-slot" role="img" aria-label="${notes.project.title} 网站的桌面与移动布局"></div><figcaption class="micro">桌面端与移动端</figcaption></figure></div>
  ${jumps('notes',[['experience','网盘体验'],['architecture','系统架构'],['source','项目源码']])}
@@ -105,7 +105,7 @@ function engineering(s){
  ${section('architecture','系统架构',open('architecture','放大架构图'),`
  ${architecture()}
  ${notes.architecture.map(text=>`<p>${text}</p>`).join('')}`)}
- ${section('source','项目源码','',`<div class="notes-source">${notes.sources.map(([title,tech,text,url])=>`<div><h3>${title}</h3><small>${tech}</small><p>${text}</p>
+ ${section('source','项目源码','',`<div class="notes-source">${notes.sources.map(([title,tech,url])=>`<div><h3>${title}</h3><small>${tech}</small>
  <a class="text-action" href="${url}" target="_blank" rel="noopener noreferrer">${url.split('/').pop()} · GitHub ${icon('right')}</a></div>`).join('')}</div>`)}
  ${next(2)}</article>`
 }
@@ -164,17 +164,16 @@ function courses(){
  </div>`).join('')}</div>`
 }
 function academic(){
- const count=record.coursework.reduce((total,g)=>total+g.courses.length,0)
  return `<article class="reader academic-reader">
  <div class="academic-lead"><div class="heading"><div class="eyebrow">${p.years}<i></i>${p.degree}</div>
  <h1>学业与荣誉</h1><p>${p.university} · ${p.major}</p></div>${stats()}</div>
- ${section('courses','本科成绩',`<p class="micro">${count} 门课程 · 百分制</p>`,courses())}
+ ${section('courses','本科成绩','<p class="micro">部分课程 · 百分制</p>',courses())}
  ${section('awards','荣誉奖项','',awards())}
  </article>`
 }
 function resume(){
  const external=(url,title)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${title}${icon('external')}</a>`
- const repos=notes.sources.map(([side,,,url])=>external(url,side)).join('')
+ const repos=notes.sources.map(([side,,url])=>external(url,side)).join('')
  return `<article class="cv">
  <header><div><h1>${p.name}<span lang="en">${p.englishName}</span></h1>
  <a class="text-action cv-download" href="${p.resume}" download="个人简历.pdf">${icon('download')}下载 PDF</a></div>
@@ -190,7 +189,7 @@ function resume(){
  <h2>项目经历</h2>
  <div class="cv-title"><h3>${notes.project.title} ${notes.project.text}</h3><div class="cv-sources">${repos}</div></div>
  <p class="cv-tech">${notes.tech}</p>
- <p>${notes.summary}${notes.transfer}</p>
+ <p>${notes.summary}</p>
  <h2>教材校订<small>${book.project.meta}</small></h2>
  <h3>${external(book.url,'《'+book.project.text+'》')}</h3>
  <p>${book.contribution}主编为${book.editors.join('、')}。</p>

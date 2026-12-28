@@ -147,7 +147,7 @@ export function architecture(){
  <div class="map-cell">${icon('grid')}<b>Vue 3</b><small>桌面与移动网页</small></div>
  <div class="map-link across">申请凭证</div>
  <div class="map-cell">${icon('server')}<b>Spring Boot</b><small>鉴权与文件管理</small></div>
- <div class="map-link down">分片直传</div><div class="map-link diagonal">发布对象</div><div class="map-link down">登记文件</div>
+ <div class="map-link down">文件直传</div><div class="map-link diagonal">发布对象</div><div class="map-link down">登记文件</div>
  <div class="map-cell">${icon('cloud')}<b>阿里云 OSS</b><small>文件内容</small></div><div></div>
  <div class="map-cell">${icon('database')}<b>MySQL</b><small>用户、目录与文件</small></div>
  </div>`
@@ -163,7 +163,7 @@ function panel(d,t){
  <div class="disk-title"><strong>${heading}</strong>${button('cancel','Close','close')}</div>
  ${rename||busy?'':`<div class="disk-switch">${toggle('folder','Folder',form)}${toggle('upload','File',!form)}</div>`}
  ${form?`<form data-name-form><input name="entry" aria-label="Name" placeholder="Folder Name" maxlength="100" required value="${safe(find(d,t.id)?.name||'')}"><p role="alert"></p><button class="action" ${rename?'':'disabled'}>${rename?'Confirm':'Create'}</button></form>`:
- busy?`<p class="disk-filename">${safe(t.file.name)}</p><progress aria-label="Upload progress" max="100" value="${t.progress}"></progress><p role="status">${stageText[t.phase]} · ${t.progress}%</p>`:
+ busy?`<p class="disk-filename">${safe(t.file.name)}</p><progress aria-label="Upload step" max="${notes.steps.length}" value="${t.phase}"></progress><p role="status">${stageText[t.phase]}</p>`:
  `<input type="file" hidden data-local-file>
  <button class="disk-drop" data-disk="pick">${mark('cloudUp')}<strong>${t.file?safe(t.file.name):'Drop files here or click to upload'}</strong>${t.file?'<small>'+size(t.file.size)+' · Click to change</small>':''}</button>
  <div class="disk-status">${t.file?'Ready':'Idle'}</div>
@@ -185,7 +185,7 @@ export function workspace(s){
  <div class="actions"><button class="action" data-disk="demo">${mark('upload')}上传海报</button>${button('reset','重置演示','replay','重置','class="text-action"')}</div>
  <p class="disk-message" role="status"></p>
  <small class="disk-hint">横滑查看完整界面</small></div>
- <ol class="disk-flow">${notes.steps.map(([title,desc],i)=>`<li><span>0${i+1}</span><div><b>${title}</b><p>${desc}</p></div></li>`).join('')}</ol>
+ <ol class="disk-flow">${notes.steps.map(([title,desc],i)=>`<li><span>0${i+1}</span><div><b>${title}</b>${desc?`<p>${desc}</p>`:''}</div></li>`).join('')}</ol>
  </aside></div>`
 }
 export function bindDrive(s){
@@ -245,17 +245,17 @@ export function bindDrive(s){
  function transfer(){
    if(t.phase||!t.file)return
    t.folder=d.folder
-   const frames=[[1,0],[2,18],[2,45],[2,73],[3,99],[4,100]]
+   t.phase=0
    function frame(){
-     if(!frames.length)return complete()
-     ;[t.phase,t.progress]=frames.shift()
+     if(t.phase===notes.steps.length)return complete()
+     t.phase++
      if(t.phase===1)paint('[data-disk="cancel"]')
      else{
-       $('progress',outlet).value=t.progress
-       $('[role="status"]',outlet).textContent=stageText[t.phase]+' · '+t.progress+'%'
+       $('progress',outlet).value=t.phase
+       $('[role="status"]',outlet).textContent=stageText[t.phase]
        updateFlow()
      }
-     timer=setTimeout(frame,motion.matches?200:t.phase===3?840:420)
+     timer=setTimeout(frame,motion.matches?200:550)
    }
    frame()
  }
