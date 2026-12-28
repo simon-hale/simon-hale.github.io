@@ -56,7 +56,7 @@ function efficiency(){
 }
 function research(s){
  const current=r.samples[s.animal]
- const backboneNote=`<p class="micro backbone-note">${r.backboneNote}</p>`
+ const backboneNote=text=>`<p class="micro backbone-note">${text}</p>`
  return `<article class="reader">
  <div class="lead">
  ${intro(0,r.project.title,r.project.text,`<p class="question">${r.question}</p>
@@ -79,11 +79,11 @@ function research(s){
  ${section('results','定量结果','',`<h3>分割性能</h3><p>${r.condition}</p>
  ${bar(r.datasets.map(d=>d[0]),s.dataset,'dataset','选择数据集')}
  <div id="metrics" aria-live="polite">${metrics(s)}</div>
- ${backboneNote}
+ ${backboneNote(r.backboneNote)}
  <p class="micro">↑ 越高越好，↓ 越低越好。每列以<strong>粗体</strong>标出第一名，以<span class="rank-2">下划线</span>标出第二名，数值相同则并列。</p>
  <p class="micro metric-key">${r.metrics.map(([symbol,,,meaning])=>`<span><i>${symbol}</i> · ${meaning}</span>`).join('')}</p>
  ${efficiency()}
- ${backboneNote}`)}
+ ${backboneNote(r.efficiency.backboneNote)}`)}
  ${section('poster','现场海报',`<a class="text-action" href="${r.posterPdf.src}" download="${r.posterPdf.name}">${icon('file')}下载海报 PDF</a>`,`
  <button class="poster-button" data-view="session" aria-label="放大现场照片">${session()}</button>
  <div class="figline"><span>${r.conference}<small>${r.dates}</small></span>${open('poster','阅读海报')}</div>`)}

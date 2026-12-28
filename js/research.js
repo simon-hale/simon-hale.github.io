@@ -62,6 +62,7 @@ export const paper = {
     ]]
   ],
   efficiency:{
+    backboneNote:'表中 EASE 和 FreeCOD 均采用 DINOv2-Base。',
     condition:'所有实验均在单张 NVIDIA A4000（16 GB）显卡上进行。',
     rows:[
       ['SdalsNet','无监督',21.670,1065.964,8.857],
