@@ -28,6 +28,9 @@ function comparison(s){
 const illustration=(src,alt)=>`<img class="illustration" loading="lazy" src="${src}" alt="${alt}">`
 const method=()=>illustration(r.method,r.project.title+' 结构图，冻结的 DINOv2 提取特征，经 FRMG、FMFM 和后处理得到预测掩码')
 const session=()=>illustration(r.conferencePhoto,r.project.title+' 现场海报展示 · '+r.conference)
+function resultRow(label,venue,training,cells){
+ return `<tr${label===r.project.title?' class="ours"':''}><th scope="row">${label}<small><span>${venue}</span> <span>${training}</span></small></th>${cells}</tr>`
+}
 function metrics(s){
  const [name,count,rows]=r.datasets[s.dataset]
  const headers=r.metrics.map(([symbol,sub,sup,meaning,arrow])=>`<th scope="col" title="${meaning}"><i>${symbol}</i>${sub?`<sub>${sub}</sub>`:''}${sup?`<sup>${sup}</sup>`:''} ${arrow}</th>`).join('')
@@ -42,17 +45,14 @@ function metrics(s){
  }
  return `<div class="condition">${name} · ${count.toLocaleString('en-US')} 张图像</div>
  <table class="performance" aria-label="${name} 定量对比"><thead><tr><th scope="col">方法</th>${headers}</tr></thead>
- <tbody>${rows.map((row,i)=>{
-   const [label,venue,training]=r.rows[i]
-   return `<tr${label===r.project.title?' class="ours"':''}><th scope="row">${label}<small>${venue}<span>${training}</span></small></th>${row.map(score).join('')}</tr>`
- }).join('')}</tbody></table>`
+ <tbody>${rows.map((row,i)=>resultRow(...r.rows[i],row.map(score).join(''))).join('')}</tbody></table>`
 }
 function efficiency(){
  return `<h3>计算效率</h3><p>${r.efficiency.condition}</p>
  <table class="efficiency" aria-label="计算效率对比"><thead><tr><th scope="col">方法</th>
  <th scope="col">参数量 ↓<small>百万</small></th><th scope="col">显存 ↓<small>MB</small></th><th scope="col">帧率 ↑<small>FPS</small></th></tr></thead>
- <tbody>${r.efficiency.rows.map(([label,training,...values])=>`<tr${label===r.project.title?' class="ours"':''}>
- <th scope="row">${label}<small>${training}</small></th>${values.map(v=>`<td>${v.toFixed(3)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+ <tbody>${r.efficiency.rows.map(([label,venue,training,...values])=>
+   resultRow(label,venue,training,values.map(v=>`<td>${v.toFixed(3)}</td>`).join(''))).join('')}</tbody></table>`
 }
 function research(s){
  const current=r.samples[s.animal]

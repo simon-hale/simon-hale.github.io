@@ -126,10 +126,8 @@ dialog[open]:not(.closing)::backdrop{background:#172b4657;backdrop-filter:blur(1
  .thumbnails button{width:clamp(36px,11vw,52px)}
  .research .lab{align-self:center}
  .research .lead{padding:30px 0}
- #results th small span{margin:0;display:block}
  #results th small{font-size:max(.7rem,.82em)}
  #results .ours th{padding-left:7px}
- #results .performance th:first-child{width:25%}
  .metric-key{display:grid;grid-template-columns:1fr 1fr;column-gap:.3em}
  .method-image,.poster-button{border-radius:9px}
  .sample-caption{font-size:.78rem;margin-top:13px}

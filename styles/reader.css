@@ -112,9 +112,9 @@ th{font-weight:600}th:first-child{text-align:left}
 thead th{font-size:.94em;color:var(--muted)}
 #results table{table-layout:fixed}
 #results th,#results td{text-align:center}
-#results th:first-child{width:26%;text-align:left}
+#results th:first-child{width:30%;text-align:left}
 #results th small{display:block;margin-top:.26em;color:var(--muted);font-size:.8em;font-weight:400}
-#results th small span{display:inline-block;margin-left:.75em}
+#results tbody th small{display:flex;flex-wrap:wrap;column-gap:.75em;white-space:nowrap}
 #results .ours{background:#dee8ff}
 #results .ours th{box-shadow:inset 3px 0 var(--blue);color:#153db9}
 #results .ours small{color:#294a9c}
@@ -127,7 +127,6 @@ thead th{font-size:.94em;color:var(--muted)}
 #results h3:not(:first-child){margin-top:2.7em}
 .efficiency{margin-top:26px}
 #results .efficiency th,#results .efficiency td{padding-block:13px}
-#results .efficiency th:first-child{width:30%}
 .figline{justify-content:space-between;gap:16px;color:var(--muted);font-size:.95rem;margin-top:15px}
 .engineering,.publication-hero{padding:2.5vh 0 5vh;grid-template-columns:40fr 53fr}
 .product{position:relative;max-width:740px;justify-self:center;width:100%}
