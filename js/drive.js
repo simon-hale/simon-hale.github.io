@@ -42,7 +42,7 @@ function rows(d){
       ${button('open:'+f.id,safe(f.name),'',name,'class="disk-item"')}
       <small>${f.date?'<em>Created</em>'+f.date:''}</small><small>${f.modified||f.date?'<em>Updated</em>'+(f.modified||f.date):''}</small>
       <div class="disk-tools">${actions}</div></div>`
- }).join('')||`<p class="disk-empty">${button('upload','Upload','',mark('upload')+'Upload files')}</p>`}
+ }).join('')||`<p class="disk-empty">${button('upload','Upload demo','',mark('upload')+'Upload demo')}</p>`}
  </div>`
 }
 function reading(d){
@@ -106,18 +106,18 @@ function library(d,t){
  <div class="disk-title"><strong>${title}</strong>${button(file?'keep':'cancel','Close','close')}</div>
  ${file?`<strong class="library-name">${safe(file.name)}</strong><p>This action cannot be undone.</p>
  <div class="library-actions">${button('keep','Cancel','','Cancel')}${button('confirm','Delete forever','','Delete forever','class="purge"')}</div>`:`
- ${search?`<label class="library-query">${icon('search')}<input type="search" data-search placeholder="Enter a file name" aria-label="Enter a file name" autocomplete="off" maxlength="100" value="${safe(t.query)}"></label>`:''}
+ ${search?`<label class="library-query">${icon('search')}<input type="search" data-search placeholder="File name" aria-label="File name" autocomplete="off" maxlength="100" value="${safe(t.query)}"></label>`:''}
  <div class="library-results" aria-live="polite">${libraryResults(d,t)}</div>`}
  </div></div>`
 }
 function pathBar(d){
- if(d.view==='read')return `<div class="disk-toolbar">${button('list','Back to Disk','left','Disk')}Read</div>`
+ if(d.view==='read')return `<div class="disk-toolbar">${button('list','Back to Disk','left','Disk')}</div>`
  const parent=tool('parent','Up one level','up',d.folder?'':'disabled')
  const path=directory(d,d.folder)
  return `<div class="disk-toolbar">
  ${parent}${button('root','Home','home')}<div class="disk-path">
  ${button('root','root','','root')}${path.map(f=>'<i>›</i>'+button('open:'+f.id,safe(f.name),'',safe(f.name))).join('')}</div>
- <div class="disk-tools">${tool('create','Open upload dialog','upload')}${button('search','Search','search')}${tool('order','Sort','sort')}${parent}${tool('trash','Trash','trash')}${tool('refresh','Refresh','refresh')}</div></div>`
+ <div class="disk-tools">${tool('create','New folder or file','upload')}${button('search','Search','search')}${tool('order','Sort','sort')}${parent}${tool('trash','Trash','trash')}${tool('refresh','Refresh','refresh')}</div></div>`
 }
 function themeControl(dark){
  return button('theme',dark?'Light':'Dark','',(dark?icon('light'):mark('moon'))+'<span>'+(dark?'Light':'Dark')+'</span>')
@@ -157,20 +157,19 @@ function panel(d,t){
  if(!t.panel)return ''
  if(t.panel==='search'||t.panel==='trash')return library(d,t)
  const busy=t.phase>0,rename=t.panel==='rename',form=t.panel==='folder'||rename
- const heading=rename?'Rename':form?'Create':'Upload'
+ const heading=rename?'Rename':form?'Create':'Upload demo'
  const toggle=(op,title,on)=>button(op,title,'',title,'aria-pressed="'+on+'"')
  return `<div class="disk-shade"><div class="disk-dialog" role="dialog" aria-label="${heading}" lang="en">
  <div class="disk-title"><strong>${heading}</strong>${button('cancel','Close','close')}</div>
  ${rename||busy?'':`<div class="disk-switch">${toggle('folder','Folder',form)}${toggle('upload','File',!form)}</div>`}
- ${form?`<form data-name-form><input name="entry" aria-label="Name" placeholder="Folder Name" maxlength="100" required value="${safe(find(d,t.id)?.name||'')}"><p role="alert"></p><button class="action" ${rename?'':'disabled'}>${rename?'Confirm':'Create'}</button></form>`:
- busy?`<p class="disk-filename">${safe(t.file.name)}</p><progress aria-label="Upload step" max="${notes.steps.length}" value="${t.phase}"></progress><p role="status">${stageText[t.phase]}</p>`:
+ ${form?`<form data-name-form><input name="entry" aria-label="Name" placeholder="${rename?'New name':'Folder name'}" maxlength="100" required value="${safe(find(d,t.id)?.name||'')}"><p role="alert"></p><button class="action" ${rename?'':'disabled'}>${rename?'Confirm':'Create'}</button></form>`:
+ busy?`<p class="disk-filename">${safe(t.file.name)}</p><progress aria-label="Upload step" max="${notes.steps.length}" value="${t.phase}"></progress><p role="status">${stageText[t.phase-1]}</p>`:
  `<input type="file" hidden data-local-file>
- <button class="disk-drop" data-disk="pick">${mark('cloudUp')}<strong>${t.file?safe(t.file.name):'Drop files here or click to upload'}</strong>${t.file?'<small>'+size(t.file.size)+' · Click to change</small>':''}</button>
- <div class="disk-status">${t.file?'Ready':'Idle'}</div>
- <div class="disk-submit">${button('clear','Clear','','Clear')}${button('start','Upload','','Upload','class="action"'+(t.file?'':' disabled'))}</div>`}
+ <button class="disk-drop" data-disk="pick" ${t.file?'title="Change file"':''}>${mark('cloudUp')}<strong>${t.file?safe(t.file.name):'Drop or choose a file'}</strong>${t.file?'<small>'+size(t.file.size)+'</small>':''}</button>
+ <div class="disk-submit">${button('clear','Clear','','Clear')}${button('start','Start demo','','Start demo','class="action"'+(t.file?'':' disabled'))}</div>`}
  </div></div>`
 }
-const stageText=['Idle','Requesting credentials','Uploading to cloud…','Finalizing file metadata…','Refreshing folder']
+const stageText=['Credentials','OSS transfer','File registration','Folder refresh']
 export function client(s,still=false){
  const d=s.disk??=createDisk()
  return screen(s.noteTab===1,d,still)
@@ -181,11 +180,11 @@ export function workspace(s){
  <div class="drive-canvas"><div id="client"><div class="disk-viewport">${client(s)}</div></div></div>
  <aside><div id="sync">
  <h3>上传流程</h3>
- <p class="micro">本地演示只使用文件名和大小，文件留在设备上。</p>
- <div class="actions"><button class="action" data-disk="demo">${mark('upload')}上传海报</button>${button('reset','重置演示','replay','重置','class="text-action"')}</div>
+ <p class="micro">${notes.demoNotice}</p>
+ <div class="actions"><button class="action" data-disk="demo">${mark('upload')}用海报演示</button>${button('reset','重置演示','replay','重置','class="text-action"')}</div>
  <p class="disk-message" role="status"></p>
- <small class="disk-hint">横滑查看完整界面</small></div>
- <ol class="disk-flow">${notes.steps.map(([title,desc],i)=>`<li><span>0${i+1}</span><div><b>${title}</b>${desc?`<p>${desc}</p>`:''}</div></li>`).join('')}</ol>
+ <small class="disk-hint">左右滑动查看</small></div>
+ <ol class="disk-flow">${notes.steps.map((title,i)=>`<li><span>0${i+1}</span><b>${title}</b></li>`).join('')}</ol>
  </aside></div>`
 }
 export function bindDrive(s){
@@ -234,7 +233,7 @@ export function bindDrive(s){
    d.entries.unshift(entry)
    enter(folder);d.sort='';d.current=d.recent=entry.id
    t={done:true}
-   message.textContent=file.name+(previous?' 已更新':' 已加入目录')
+   message.textContent='演示完成'
    reveal()
  }
  function reveal(){
@@ -252,7 +251,7 @@ export function bindDrive(s){
      if(t.phase===1)paint('[data-disk="cancel"]')
      else{
        $('progress',outlet).value=t.phase
-       $('[role="status"]',outlet).textContent=stageText[t.phase]
+       $('[role="status"]',outlet).textContent=stageText[t.phase-1]
        updateFlow()
      }
      timer=setTimeout(frame,motion.matches?200:550)
@@ -296,7 +295,7 @@ export function bindDrive(s){
    if(op==='read'||op==='list')d.view=op
    if(op==='root')enter()
    if(op==='parent')enter(find(d,d.folder)?.parent)
-   if(op==='refresh'){d.recent=null;message.textContent='目录已刷新'}
+   if(op==='refresh'){d.recent=null;message.textContent='已刷新'}
    if(op==='sort')order(key)
    if(op==='order')order(!d.sort||d.reverse?(d.sort==='name'?'date':d.sort==='date'?'modified':'name'):d.sort)
    if(op==='remove'){
@@ -321,7 +320,7 @@ export function bindDrive(s){
        f.trash=false
      }
      clear();enter(f.parent);d.recent=f.id
-     message.textContent=op==='locate'?'已定位到 '+f.name:missing?'原目录已删除，已恢复到根目录':'已恢复到 '+pathName(d,f.parent)
+     if(op==='restore')message.textContent=missing?'已恢复至根目录':'已恢复'
      reveal()
      return
    }
@@ -339,7 +338,7 @@ export function bindDrive(s){
    const f=find(d,t.id)
    const conflict=d.entries.some(x=>x!==f&&!x.trash&&x.parent===(f?.parent??d.folder)&&x.name===name)
    if(!name||/[\\/]/.test(name)||conflict){
-     $('[role=alert]',e.target).textContent=conflict?'This name is already in use.':'Enter a valid name.';return
+     $('[role=alert]',e.target).textContent=conflict?'Name already in use.':'Invalid name.';return
    }
    if(f)f.name=name
    else d.entries.unshift({id:++d.serial,name,folder:true,parent:d.folder})

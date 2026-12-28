@@ -89,7 +89,7 @@ function openViewer(type,origin=document.activeElement){
  const info=type==='privacy',menu=type==='menu'
  const pageIndex=type.startsWith('page')?Number(type.slice(4)||state.page):null
  const title=pageIndex!==null?['教材封面','前言第 1 页','前言第 2 页'][pageIndex]:{client:'网盘界面',architecture:'系统架构',sample:'样本对比',poster:'论文海报',method:'方法与结构',session:'现场照片'}[type]
- const contents=menu?`<div class="menu-list"><h2>导航</h2><a href="#home">首页</a>${links()}<a href="#resume">一页简历</a>${privacyButton}</div>`:
+ const contents=menu?`<nav class="menu-list"><a href="#home">首页</a>${links()}<a href="#resume">一页简历</a>${privacyButton}</nav>`:
  type==='privacy'?`<div class="info-content"><h2>隐私声明</h2>${privacy.map(text=>`<p>${text}</p>`).join('')}</div>`:
  preview(type,state)
  if(!contents)return

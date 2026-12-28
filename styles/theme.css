@@ -78,7 +78,7 @@
  background:var(--pale);color:var(--accent);border-color:var(--line)
 }
 #client:has(.night) :is(.library-item,.disk-dialog form input,.disk-drop){background:#1e3049;border-color:var(--line);color:var(--fg)}
-#client:has(.night) :is(.disk-drop small,.disk-dialog p,.disk-status,.library-file small,.library-empty,.library p,.disk-switch button){color:var(--sub)}
+#client:has(.night) :is(.disk-drop small,.disk-dialog p,.library-file small,.library-empty,.library p,.disk-switch button){color:var(--sub)}
 #client:has(.night) .disk-dialog form input::placeholder{color:var(--sub)}
 #client:has(.night) .disk-switch button[aria-pressed=true]{background:#3a5477;color:var(--fg)}
 #client:has(.night) :is(.library-file:hover,.disk-drop .icon){color:var(--accent)}

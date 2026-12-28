@@ -15,10 +15,9 @@
 #sync h3{font-size:clamp(1.3rem,1.8vw,1.875rem);letter-spacing:-.035em;margin-bottom:.5em}
 #sync .actions{margin:20px 0 26px;gap:24px}
 .disk-flow{padding:0;list-style:none;display:grid;gap:18px}
-.disk-flow li{display:flex;gap:14px;position:relative}
+.disk-flow li{display:flex;align-items:center;gap:14px;position:relative}
 .disk-flow li:not(:last-child):before{content:'';position:absolute;left:16px;top:35px;bottom:-15px;width:1px;background:var(--rule)}
 .disk-flow span{display:grid;place-items:center;flex:none;font-size:.83rem;width:32px;height:32px;font-weight:700;color:#2152d6;background:#e3ecff;border-radius:50%}
-.disk-flow p{margin-top:.24em;font-size:.9rem;color:var(--muted);line-height:1.7}
 .disk-flow .done span,.disk-flow .current span{background:var(--blue);color:white}
 .disk-flow .current b,.disk-message{color:var(--blue)}
 .disk-message{font-size:.9rem;overflow-wrap:anywhere;margin:-10px 0 16px;min-height:1.6em}
@@ -134,8 +133,7 @@
 .disk-dialog .disk-drop{display:flex;width:100%;flex-direction:column;gap:.8em;background:#f7faff;border:1px dashed #a9c4e9;padding:1.7em .5em;min-height:10.7em;overflow-wrap:anywhere}
 .disk-drop .icon{width:4.35em;height:4.35em;color:#1b4f98;stroke-width:1.1}
 .disk-drop strong{max-width:100%;font-size:.96em;font-weight:600}
-.disk-drop small,.disk-dialog p,.disk-status{color:#495973}
-.disk-status{text-align:right;font-size:.86em;font-weight:600;margin-top:.85em;padding-right:1em}
+.disk-drop small,.disk-dialog p{color:#495973}
 .disk-submit{justify-content:flex-end;margin-top:1.7em}
 .disk-dialog p{margin-top:1em;overflow-wrap:anywhere}
 .disk-dialog .action,.disk-dialog .disk-submit [data-disk=clear]{font-size:.88em;padding:.64em 1.12em;min-width:6.5em;border-radius:4em;border:1px solid #cbd9eb;background:#e9eff7;color:#485971;font-weight:600;box-shadow:none}
@@ -175,8 +173,10 @@
  #sync .action{padding:10px 18px}
  #sync .micro{font-size:.82rem}
  .disk-message{margin:10px 0 0}
- .notes-play{gap:20px}
- .notes-play:has(.wide) .disk-hint{display:block;color:var(--muted);margin-top:10px}
+ .notes-play{gap:20px;container-type:inline-size}
+ @container (width < 570px){
+  .notes-play:has(.wide) .disk-hint{display:block;color:var(--muted);margin-top:10px}
+ }
  #client .wide .disk-body{padding:.7em}
  #client .wide{min-width:570px}
  .disk-dialog{font-size:.88rem}

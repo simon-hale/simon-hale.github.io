@@ -131,6 +131,5 @@ thead th{font-size:.94em;color:var(--muted)}
 .engineering,.publication-hero{padding:2.5vh 0 5vh;grid-template-columns:40fr 53fr}
 .product{position:relative;max-width:740px;justify-self:center;width:100%}
 .device-slot{width:100%;aspect-ratio:1}
-.product figcaption{text-align:center;margin-top:-5%;position:relative}
 .compare:not(.departing){z-index:1}
 .departing{position:absolute;inset:0;z-index:0;pointer-events:none}

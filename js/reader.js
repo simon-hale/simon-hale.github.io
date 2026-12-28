@@ -96,10 +96,10 @@ function engineering(s){
  <div class="lead engineering">${intro(1,work[1].title,work[1].text,
  `<p class="question">${notes.summary}</p><p class="tech">${notes.tech}</p>`,
  `<a class="action" href="#notes/experience">${icon('play')} ${work[1].action}</a><a class="text-action" href="#notes/architecture">${icon('layers')}查看架构</a>`)}
- <figure class="product"><div class="device-slot" role="img" aria-label="${notes.project.title} 网站的桌面与移动布局"></div><figcaption class="micro">桌面端与移动端</figcaption></figure></div>
- ${jumps('notes',[['experience','网盘体验'],['architecture','系统架构'],['source','项目源码']])}
+ <figure class="product"><div class="device-slot" role="img" aria-label="${notes.project.title} 网站的桌面与移动布局"></div></figure></div>
+ ${jumps('notes',[['experience','网盘演示'],['architecture','系统架构'],['source','项目源码']])}
  <section class="lab-notes" id="experience">
- <div class="experience-header"><h2>网盘体验</h2><div class="notes-tools">${bar(['桌面端','移动端'],s.noteTab,'client','网页布局')}${open('client','放大界面')}</div></div>
+ <div class="experience-header"><h2>网盘演示</h2><div class="notes-tools">${bar(['桌面端','移动端'],s.noteTab,'client','网页布局')}${open('client','放大界面')}</div></div>
  ${workspace(s)}
  </section>
  ${section('architecture','系统架构',open('architecture','放大架构图'),`
