@@ -32,6 +32,7 @@ body.book{background:linear-gradient(180deg,#fff,#edf5f8 74%,#fafbfc) no-repeat 
 .section-body>p,.method-steps p,details p,.description{font-size:clamp(1rem,1.23vw,1.25rem);line-height:1.92;color:#3c4960}
 .section-body p+p,.section-body h3+p,.method-steps p{margin-top:1.25em}
 .section-body .authors-line{display:flex;flex-wrap:wrap;gap:.32em 1.5em;font-weight:600;margin:1.25em 0 .5em;color:var(--blue);font-size:1.05rem}
+.authors-line sup{margin-left:.1em;vertical-align:.28em;font-size:.85em;line-height:0}
 .section-body .affiliation{color:var(--muted);font-size:.94rem;margin-bottom:2em}
 .micro,.section-body .micro{font-size:.875rem;color:var(--muted);font-weight:400;line-height:1.7}
 .next-project{padding:60px 0 70px;gap:22px;transition:color .25s;line-height:1.2}

@@ -4,7 +4,12 @@ export const paper = {
     short:'伪装目标检测', meta:'ACCV 2026 · Poster', action:'阅读论文'
   },
   title:'FreeCOD: Finding Camouflaged Objects without Task-Specific Learning',
-  authors:['Minghao Sun', 'Qing Zhang', 'Zeming Liu', 'Xiaowei Chen'],
+  authors:[
+    {name:'Minghao Sun'},
+    {name:'Qing Zhang',corresponding:true},
+    {name:'Zeming Liu'},
+    {name:'Xiaowei Chen',corresponding:true}
+  ],
   affiliation:'上海应用技术大学智能技术学部',
   url:'https://openaccess.thecvf.com/content/ACCV2026/html/Sun_FreeCOD_Finding_Camouflaged_Objects_without_Task-Specific_Learning_ACCV_2026_paper.html',
   question:'无需专门训练，能分割出伪装目标吗？',
@@ -24,8 +29,8 @@ export const paper = {
   condition:'三种方法均为无监督方法，输入尺寸均为 476 × 476。FreeCOD 直接使用预训练权重，未使用训练集。',
   backboneNote:'表中 EASE、RISE 和 FreeCOD 均采用 DINOv2-Base。',
   rows:[
-    ['EASE','CVPR 2025','免训练'],
     ['RISE','ICCV 2025','需训练'],
+    ['EASE','CVPR 2025','免训练'],
     ['FreeCOD','ACCV 2026','免训练']
   ],
   metrics:[
@@ -36,23 +41,23 @@ export const paper = {
   ],
   datasets:[
     ['CAMO',250,[
-      [.735,.819,.671,.111],
       [.714,.808,.575,.113],
+      [.735,.819,.671,.111],
       [.756,.836,.688,.095]
     ]],
     ['COD10K',2026,[
-      [.751,.841,.627,.060],
       [.757,.817,.585,.051],
+      [.751,.841,.627,.060],
       [.765,.823,.639,.048]
     ]],
     ['NC4K',4121,[
-      [.780,.867,.707,.069],
       [.802,.864,.694,.063],
+      [.780,.867,.707,.069],
       [.798,.864,.731,.064]
     ]],
     ['CHAMELEON',76,[
-      [.797,.887,.716,.059],
       [.813,.881,.692,.050],
+      [.797,.887,.716,.059],
       [.829,.896,.759,.045]
     ]]
   ],

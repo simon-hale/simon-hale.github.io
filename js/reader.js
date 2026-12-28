@@ -56,6 +56,7 @@ function efficiency(){
 }
 function research(s){
  const current=r.samples[s.animal]
+ const backboneNote=`<p class="micro backbone-note">${r.backboneNote}</p>`
  return `<article class="reader">
  <div class="lead">
  ${intro(0,r.project.title,r.project.text,`<p class="question">${r.question}</p>
@@ -70,7 +71,7 @@ function research(s){
  </div>
  ${jumps('research',[['abstract','论文概览'],['method','方法与结构'],['results','定量结果'],['poster','现场海报']])}
  ${section('abstract','论文概览',`<a class="text-action" href="${r.url}" rel="noopener noreferrer" target="_blank">${icon('file')}CVF Open Access</a>`,`<h3 class="paper-title" lang="en">${r.title}</h3>
- <div class="authors-line" lang="en">${r.authors.map(name=>`<span>${name}</span>`).join('')}</div>
+ <div class="authors-line" lang="en">${r.authors.map(({name,corresponding})=>`<span>${name}${corresponding?'<sup lang="zh-CN" title="通讯作者" aria-label="通讯作者">*</sup>':''}</span>`).join('')}</div>
  <p class="affiliation">${r.affiliation}</p>
  ${r.abstract.map(text=>`<p>${text}</p>`).join('')}`)}
  ${section('method','方法与结构',open('method','放大结构图'),`<button class="method-image" data-view="method" aria-label="查看完整结构图">${method()}</button>
@@ -78,10 +79,11 @@ function research(s){
  ${section('results','定量结果','',`<h3>分割性能</h3><p>${r.condition}</p>
  ${bar(r.datasets.map(d=>d[0]),s.dataset,'dataset','选择数据集')}
  <div id="metrics" aria-live="polite">${metrics(s)}</div>
- <p class="micro backbone-note">${r.backboneNote}</p>
+ ${backboneNote}
  <p class="micro">↑ 越高越好，↓ 越低越好。每列以<strong>粗体</strong>标出第一名，以<span class="rank-2">下划线</span>标出第二名，数值相同则并列。</p>
  <p class="micro metric-key">${r.metrics.map(([symbol,,,meaning])=>`<span><i>${symbol}</i> · ${meaning}</span>`).join('')}</p>
- ${efficiency()}`)}
+ ${efficiency()}
+ ${backboneNote}`)}
  ${section('poster','现场海报',`<a class="text-action" href="${r.posterPdf.src}" download="${r.posterPdf.name}">${icon('file')}下载海报 PDF</a>`,`
  <button class="poster-button" data-view="session" aria-label="放大现场照片">${session()}</button>
  <div class="figline"><span>${r.conference}<small>${r.dates}</small></span>${open('poster','阅读海报')}</div>`)}
@@ -184,7 +186,7 @@ function resume(){
  ${courses()}
  <h2>学术论文<small>${r.project.meta}</small></h2>
  <h3 lang="en">${external(r.url,r.title)}</h3>
- <p lang="en">${r.authors.join(', ')}</p>
+ <p lang="en">${r.authors.map(author=>author.name).join(', ')}</p>
  <p>${r.summary}</p>
  <h2>项目经历</h2>
  <div class="cv-title"><h3>${notes.project.title} ${notes.project.text}</h3><div class="cv-sources">${repos}</div></div>
