@@ -8,14 +8,13 @@ import {theatre} from './stage.js'
 import {animate,clamp} from './motion.js'
 
 const root=$('#root'),dialog=$('#viewer')
+const homeTitle=document.title
 const author=document.createElement('meta')
 author.name='author'
 author.content=`${p.name} / ${p.englishName}`
 document.head.append(author)
-const description=$('meta[name="description"]')
-description.content=`${p.name}，${p.university}${p.major}专业。${description.content}`
-for(const meta of $$('meta[property="og:title"],meta[property="og:description"]')){
- meta.content=`${p.name} · ${meta.content}`
+for(const meta of $$('meta[name="description"],meta[property="og:description"]')){
+ meta.content=p.name+'的'+meta.content
 }
 const state={index:0,animal:0,mode:'prediction',split:48,dataset:0,noteTab:matchMedia('(max-width: 760px)').matches?1:0,page:0}
 const nav=[...work.map(w=>[w.id,w.title]),['academic','本科成绩'],['academic/awards','荣誉奖项']]
@@ -160,8 +159,8 @@ function show(path,y,animatePage=false,restore=false){
    const i=work.findIndex(w=>w.id===page)
    if(i>=0)state.index=i
    document.body.className=page
-   const label=i>=0?work[i].title+' · '+(i===0?work[i].meta:work[i].text):{resume:'个人简历',academic:'学业与荣誉',home:'个人学术主页'}[page]
-   document.title=p.name+' · '+label
+   const label=i>=0?work[i].title+' · '+(i===0?work[i].meta:work[i].text):{resume:'个人简历',academic:'学业与荣誉'}[page]
+   document.title=label?p.name+' · '+label:homeTitle
    root.innerHTML=header(page)+`<main tabindex="-1">${page==='home'?home(state.index):render(page,state)+footer(page)}</main>`
    updateThemeButton()
    const dispose=page==='home'?wireHome(state,stage):bind(page,state,stage)
